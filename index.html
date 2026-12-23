@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يوسف هشام — Youssef Hesham</title>
+<meta name="claude:search" content="بورتفوليو مصمم أجنحة معارض وفعاليات وصالات عرض. الصفحة تفتح على موديلات ثلاثية الأبعاد تدور لمشاريع حقيقية، ثم شبكة مشاريع بصور الرندر تفتح كل منها في صفحة تفاعلية، وأقسام للخدمات والنبذة والتواصل. تصميم داكن فاخر بخط عربي مخطوط للاسم.">
+<link rel="preload" href="assets/fonts/plex/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#05060a">
+<link rel="stylesheet" href="site.css">
+<script src="glyphs.js"></script>
+<script src="i18n.js"></script>
+<script src="loader.js"></script>
+</head>
+<body>
+
+<style>
+nav.links{display:flex;gap:6px;align-items:center}
+@media(min-width:1000px){main .wrap,section.wrap,#about .wrap,#contact .wrap{padding-inline-end:230px}}
+nav.links a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 12px;border-radius:999px}
+nav.links a:hover{color:var(--ink)}
+@media(max-width:760px){nav.links a:not(.pill){display:none}}
+#hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#04060d center/cover no-repeat}
+#hero3d,#heroPoster{position:absolute;inset:0}
+#heroPoster{background:center/cover no-repeat}
+#hero3d{opacity:0;transition:opacity .8s}
+#hero3d.on{opacity:1}
+#hero3d canvas{display:block;width:100%;height:100%}
+#hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(5,6,10,.95) 0%,rgba(5,6,10,.35) 38%,rgba(5,6,10,0) 60%),linear-gradient(270deg,rgba(5,6,10,.55),rgba(5,6,10,0) 55%)}
+.hcopy{position:absolute;z-index:2;inset-inline-start:clamp(16px,5vw,64px);bottom:clamp(90px,14vh,150px);width:min(620px,calc(100% - 32px))}
+.hcopy img{width:min(520px,82vw);height:auto;display:block;filter:drop-shadow(0 6px 24px rgba(0,0,0,.5))}
+.hcopy p{font-size:clamp(17px,2vw,21px);color:#dcdbe3;margin:18px 0 26px;max-width:40ch;font-weight:300}
+.hcopy .row{display:flex;gap:10px;flex-wrap:wrap}
+.nowp{position:absolute;z-index:2;inset-inline-end:clamp(16px,5vw,64px);bottom:26px;text-align:end;text-decoration:none;max-width:44vw}
+.nowp small{display:block;color:var(--mute);font-size:13px}
+.nowp b{display:block;font-size:17px;font-weight:600;margin-top:2px}
+.nowp span{display:inline-flex;gap:6px;color:var(--gold);font-size:14px;margin-top:6px}
+.dots{position:absolute;z-index:2;inset-inline:0;bottom:36px;display:flex;justify-content:center;gap:8px}
+.dots button{width:34px;height:20px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots button i{display:block;width:100%;height:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.dots button i b{display:block;height:100%;width:0;background:var(--ink)}
+.dots button.on i b{animation:fill 9s linear forwards}
+@keyframes fill{to{width:100%}}
+@media(max-width:760px){.nowp{display:none}.hcopy{bottom:90px}}
+[dir="ltr"] #hero::after{background:linear-gradient(0deg,rgba(5,6,10,.95) 0%,rgba(5,6,10,.35) 38%,rgba(5,6,10,0) 60%),linear-gradient(90deg,rgba(5,6,10,.55),rgba(5,6,10,0) 55%)}
+[dir="ltr"] .hcopy img{filter:drop-shadow(0 6px 24px rgba(0,0,0,.5))}
+</style>
+<header class="top" id="hdr">
+  <a class="brand" href="#top" data-i18n-aria="me"><span class="yh" aria-hidden="true"></span></a>
+  <nav class="links"><a href="#work" data-i18n="nav_work"></a><a href="#services" data-i18n="nav_services"></a><a href="#about" data-i18n="nav_about"></a><span data-langsw></span><a class="pill solid" href="#contact" data-i18n="nav_contact"></a></nav>
+</header>
+<section id="hero">
+  <div id="heroPoster"></div>
+  <div id="hero3d"></div>
+  <div class="hcopy" id="top">
+    <img src="assets/name.png" data-i18n-alt="me" alt="" width="1400" height="371">
+    <p data-i18n="hero_p"></p>
+    <div class="row"><a class="pill solid" href="#work" data-i18n="hero_view"></a><a class="pill" href="#contact" data-i18n="hero_start"></a></div>
+  </div>
+  <a class="nowp" id="now" href="#"><small data-i18n="now"></small><b id="nowName"></b><span data-i18n="now_go"></span></a>
+  <div class="dots" id="dots"></div>
+</section>
+
+<style>
+/* projects: one full-screen stage; scrolling flies the camera through the projects, one after another */
+#work{position:relative;height:calc(var(--n,7) * 100vh + 60vh);background:#04060d}
+#work .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#04060d}
+#work .track{position:absolute;inset:0}
+.slide{position:absolute;inset:0;display:block;text-decoration:none;color:inherit;overflow:hidden}
+.slide .bg{position:absolute;inset:-7%;background:#0b0d14 center/cover no-repeat;will-change:transform}
+.slide::after{content:"";position:absolute;inset:-6%;background:linear-gradient(0deg,rgba(4,6,13,.92) 0%,rgba(4,6,13,.25) 45%,rgba(4,6,13,.05) 70%),linear-gradient(270deg,rgba(4,6,13,.6),rgba(4,6,13,0) 55%)}
+.slide .meta{position:absolute;z-index:2;inset-inline-start:clamp(18px,6vw,90px);bottom:clamp(90px,15vh,150px);width:min(720px,calc(100% - 36px))}
+.slide small{color:var(--gold);font-size:14px;letter-spacing:.02em}
+.slide h3{font-size:clamp(40px,7vw,92px);margin:6px 0 6px;letter-spacing:-.01em}
+.slide .en{display:block;color:#c6c5cf;font-size:clamp(13px,1.4vw,16px)}
+.slide .go{margin-top:24px}
+.wtitle{position:absolute;z-index:3;top:clamp(80px,12vh,120px);inset-inline-start:clamp(18px,6vw,90px);pointer-events:none}
+.wtitle h2{font-size:clamp(15px,1.4vw,17px);font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:500;color:var(--mute);letter-spacing:.04em}
+.wcount{position:absolute;z-index:3;inset-inline:0;bottom:22px;display:flex;justify-content:center;gap:14px}
+.wcount button{background:none;border:0;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mute);font:600 12px/1 Inter,sans-serif;letter-spacing:.1em}
+.wcount button i{display:block;height:1px;width:18px;background:currentColor;transition:width .4s}
+.wcount button.on{color:var(--ink)}
+.wcount button.on i{width:44px}
+.wcount button span{display:none}
+.wbar{position:absolute;z-index:3;inset-inline:0;bottom:0;height:2px;background:rgba(255,255,255,.08)}
+.wbar i{display:block;height:100%;width:0;background:var(--gold)}
+[dir="ltr"] .slide::after{background:linear-gradient(0deg,rgba(4,6,13,.92) 0%,rgba(4,6,13,.25) 45%,rgba(4,6,13,.05) 70%),linear-gradient(90deg,rgba(4,6,13,.6),rgba(4,6,13,0) 55%)}
+.whint{position:absolute;z-index:3;bottom:78px;inset-inline:0;text-align:center;font-size:13px;color:var(--mute);transition:opacity .4s}
+@media(max-width:760px){.wcount{gap:8px}.wcount button i{width:12px}.wcount button.on i{width:26px}.slide .meta{bottom:120px}}
+</style>
+<section id="work" data-i18n-aria="nav_work">
+  <div class="stage">
+    <div class="track" id="track"></div>
+    <div class="wtitle"><h2 data-i18n="work_title"></h2></div>
+    <nav class="wcount" id="wcount" data-i18n-aria="work_jump"></nav>
+    <div class="whint" id="whint" data-i18n="work_hint"></div>
+    <div class="wbar"><i id="wbar"></i></div>
+  </div>
+</section>
+
+<style>
+#services{padding-block:clamp(70px,10vw,120px)}
+.sv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sv div{background:var(--bg);padding:clamp(22px,2.6vw,32px)}
+.sv h3{font-size:21px}
+.sv p{color:var(--mute);margin:10px 0 0;font-size:15px}
+.sv svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.5;margin-bottom:18px}
+@media(max-width:900px){.sv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sv{grid-template-columns:1fr}}
+</style>
+<section id="services" class="wrap">
+  <div class="shead"><div><h2 class="gt" data-i18n="sv_title"></h2><p data-i18n="sv_p"></p></div></div>
+  <div class="sv">
+    <div><svg viewBox="0 0 32 32"><path d="M4 26h24M7 26V11l9-6 9 6v15M12 26v-8h8v8"/></svg><h3 class="gt" data-i18n="sv1"></h3><p data-i18n="sv1p"></p></div>
+    <div><svg viewBox="0 0 32 32"><path d="M4 24h24M8 24v-6h16v6M6 18l4-10h12l4 10M16 8V4"/></svg><h3 class="gt" data-i18n="sv2"></h3><p data-i18n="sv2p"></p></div>
+    <div><svg viewBox="0 0 32 32"><path d="M3 20h26M6 20l3-6h14l3 6M9 20v3M23 20v3M5 27h22"/></svg><h3 class="gt" data-i18n="sv3"></h3><p data-i18n="sv3p"></p></div>
+    <div><svg viewBox="0 0 32 32"><path d="M16 3l11 6v14l-11 6-11-6V9zM16 15l11-6M16 15L5 9M16 15v14"/></svg><h3 class="gt" data-i18n="sv4"></h3><p data-i18n="sv4p"></p></div>
+  </div>
+</section>
+
+<style>
+#about{padding:clamp(60px,9vw,110px) 0;border-top:1px solid var(--line)}
+#about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+#about img{width:100%;max-width:520px;height:auto}
+#about p{font-size:clamp(18px,2vw,22px);font-weight:300;color:#dcdbe3;margin:0}
+#about p+p{margin-top:16px;color:var(--mute);font-size:17px}
+@media(max-width:760px){#about .wrap{grid-template-columns:1fr}}
+#contact{padding:clamp(70px,10vw,130px) 0;background:var(--bg2);border-top:1px solid var(--line)}
+#contact h2{font-size:clamp(36px,6vw,72px);max-width:14ch}
+#contact p{color:var(--mute);margin:16px 0 28px;max-width:46ch}
+.cbtn{display:flex;gap:10px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 26px;border-radius:999px;text-decoration:none;font-size:17px;font-weight:500;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line);transition:transform .25s,background .25s,border-color .25s}
+.cta svg{width:22px;height:22px;fill:currentColor}
+.cta:hover{transform:translateY(-2px);background:rgba(255,255,255,.13);border-color:rgba(227,211,179,.5)}
+.cta.wa{background:#25d366;color:#04140a;border-color:#25d366;font-weight:700}
+.cta.wa:hover{background:#3be37a}
+.cnote{font-size:14px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;display:inline-block}
+</style>
+<section id="about"><div class="wrap">
+  <img src="assets/name.png" data-i18n-alt="me" alt="" loading="lazy" width="1400" height="371">
+  <div><p data-i18n="about1"></p><p data-i18n="about2"></p></div>
+</div></section>
+<section id="contact"><div class="wrap">
+  <h2 class="gt" data-i18n="ct_title"></h2>
+  <p data-i18n="ct_p"></p>
+  <div class="cbtn" id="cbtn"></div>
+</div></section>
+<footer class="foot"><div class="wrap"><img src="assets/name.png" data-i18n-alt="me" alt="" class="sig" loading="lazy"><a class="pill" href="#top" data-i18n="to_top"></a></div></footer>
+
+<script src="projects.js"></script>
+<script src="projects-en.js"></script>
+<script src="widgets.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}
+</script>
+<script type="module">
+import { createViewer } from './viewer.js';
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P = window.PROJECTS;
+const img = (q, n) => `p/${q.slug}/r/m/${String(n).padStart(2,'0')}.webp`;          // light copy for the page
+const full = (q, n) => `p/${q.slug}/r/${String(n).padStart(2,'0')}.webp`;          // full size for the lightbox
+
+// contact buttons (the number itself is never shown)
+const CONTACT = { whatsapp: '966581496900', email: 'useefhesham@gmail.com' };
+const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+const MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+function renderContact(){
+  $('cbtn').innerHTML = `<a class="cta wa" href="https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(I18N.t('wa_msg'))}" target="_blank" rel="noopener">${WA_ICON}${esc(I18N.t('ct_wa'))}</a>`
+    + `<a class="cta" href="mailto:${CONTACT.email}">${MAIL_ICON}${esc(I18N.t('ct_mail'))}</a>`;
+}
+
+// projects: camera flies forward through the slides as you scroll
+const work = $('work'), track = $('track');
+work.style.setProperty('--n', P.length);
+track.innerHTML = P.map((p,i) => `<a class="slide" href="project.html#${p.slug}">
+  <div class="bg" data-src="${img(p,p.cover)}"${i<2?` style="background-image:url(${img(p,p.cover)})"`:''}></div>
+  <div class="meta"><small>${String(i+1).padStart(2,'0')} — <span data-f="type"></span></small><h3 data-f="name"></h3><span class="en" data-f="sub"></span>
+  <span class="pill solid go" data-f="go"></span></div>
+</a>`).join('');
+const slides = [...track.children];
+$('wcount').innerHTML = P.map((p,i) => `<button>${String(i+1).padStart(2,'0')}<i></i></button>`).join('');
+const marks = [...$('wcount').children];
+function renderSlides(){
+  slides.forEach((s,i) => { const p = P[i];
+    s.querySelector('[data-f="type"]').textContent = I18N.p(p, 'type');
+    I18N.glyph(s.querySelector('[data-f="name"]'), I18N.p(p, 'name'));
+    s.querySelector('[data-f="sub"]').textContent = I18N.lang === 'en' ? p.name : p.en;
+    s.querySelector('[data-f="go"]').textContent = I18N.t(p.model ? 'enter3d' : 'view_proj');
+    s.setAttribute('aria-label', I18N.p(p, 'name'));
+    marks[i].setAttribute('aria-label', I18N.p(p, 'name'));
+  });
+}
+marks.forEach((b,i) => b.addEventListener('click', () => {
+  const top = work.offsetTop + i/(P.length-1) * (work.offsetHeight - innerHeight);
+  scrollTo({ top, behavior: 'smooth' });
+}));
+let wz = 0, wTarget = 0, mx = 0, my = 0, tx = 0, ty = 0;
+const loadBg = i => { const s = slides[i]; if (!s) return; const bg = s.firstElementChild; if (bg.dataset.src && !bg.style.backgroundImage) bg.style.backgroundImage = `url(${bg.dataset.src})`; };
+function readWork(){
+  const r = work.getBoundingClientRect();
+  const f = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+  wTarget = f * (P.length - 1);
+  $('wbar').style.width = (f*100) + '%';
+  $('whint').style.opacity = f > 0.02 ? 0 : 1;
+}
+addEventListener('scroll', readWork, { passive: true }); addEventListener('resize', readWork); readWork();
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+(function fly(){
+  requestAnimationFrame(fly);
+  const r = work.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  wz += (wTarget - wz) * 0.085; tx += (mx - tx) * 0.05; ty += (my - ty) * 0.05;
+  const cur = Math.round(wz);
+  slides.forEach((s,i) => {
+    const d = i - wz;                 // >0 ahead of the camera, <0 already flown through
+    const bg = s.firstElementChild, m = s.querySelector('.meta');
+    if (d < -0.6 || d > 1.2) { s.style.visibility = 'hidden'; return; }
+    s.style.visibility = 'visible';
+    s.style.zIndex = d <= 0 ? 20 : 10 - Math.round(d*5);
+    let sc, o, bl, rot;
+    if (d <= 0) { const k = -d; sc = 1 + k*k*1.6 + k*0.5; o = Math.max(0, 1 - k*2.1); bl = k*14; rot = k*4; }
+    else { const k = Math.min(1, d); sc = 1 - k*0.1; o = 1; bl = k*3; rot = -k*2; }
+    s.style.opacity = o.toFixed(3);
+    bg.style.transform = `translate(${(tx*-18).toFixed(1)}px,${(ty*-12).toFixed(1)}px) scale(${sc.toFixed(4)}) rotate(${(rot*(tx>0?1:-1)*0.4).toFixed(2)}deg)`;
+    s.style.pointerEvents = i === cur ? 'auto' : 'none';
+    const k = Math.max(0, Math.min(1, 1 - Math.abs(d)/0.42));
+    m.style.opacity = k.toFixed(3); m.style.transform = `translateY(${((1-k)*(d>0?50:-30)).toFixed(1)}px)`;
+  });
+  loadBg(cur); loadBg(cur+1); loadBg(cur+2);
+  marks.forEach((b,i) => b.classList.toggle('on', i === cur));
+})();
+
+// hero: cycle three light 3D models, orbiting slowly
+const HERO = ['nvidia','carter','lucid'].map(s => P.find(p => p.slug === s)).filter(Boolean);
+$('heroPoster').style.backgroundImage = `url(${img(HERO[0], HERO[0].cover)})`;
+{ const im = new Image(); const done = () => setTimeout(() => YHL.hide(), 250); im.onload = im.onerror = done; im.src = img(HERO[0], HERO[0].cover); setTimeout(done, 6000); }
+$('dots').innerHTML = HERO.map((p,i) => `<button aria-label="${esc(p.name)}"><i><b></b></i></button>`).join('');
+const glOK = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch(e) { return false; } })();
+const lite = !glOK || matchMedia('(max-width:900px), (pointer:coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4 || navigator.connection?.saveData;
+const V = glOK ? createViewer($('hero3d'), { filmShift: false, maxRatio: 1, bloom: false }) : { THREE: null, camera: null, pause(){}, onFrame(){}, load: () => Promise.reject() };
+const { THREE, camera } = V;
+const cache = {};
+const get = p => cache[p.slug] || (cache[p.slug] = V.load(p));
+let cur = -1, ang = 0, timer = null, orbit = null, heroNow = null;
+async function go(i){
+  i = (i + HERO.length) % HERO.length;
+  const p = HERO[i];
+  const model = await get(p);
+  $('heroPoster').style.backgroundImage = `url(${img(p, p.cover)})`;
+  $('hero3d').classList.remove('on');
+  await new Promise(r => setTimeout(r, cur < 0 ? 0 : 800));
+  V.show(p, model);
+  const [pos, tgt] = p.stops[0];
+  const t = new THREE.Vector3(...tgt), off = new THREE.Vector3(...pos).sub(t);
+  orbit = { t, r: Math.hypot(off.x, off.z) * 0.95, y: off.y, a0: Math.atan2(off.x, off.z) };
+  ang = 0; cur = i;
+  requestAnimationFrame(() => $('hero3d').classList.add('on'));
+  heroNow = p; $('nowName').textContent = I18N.p(p, 'name'); $('now').href = 'project.html#' + p.slug;
+  [...$('dots').children].forEach((b,k) => { b.classList.remove('on'); void b.offsetWidth; b.classList.toggle('on', k===i); });
+  clearTimeout(timer); timer = setTimeout(() => go(cur+1), 9000);
+  setTimeout(() => get(HERO[(i+1) % HERO.length]), 5000);
+}
+// phones and weak devices: crossfade the renders instead of running 3D
+function posterOnly(){
+  let i = 0; V.pause(true);
+  const tick = () => { const p = HERO[i % HERO.length];
+    $('heroPoster').style.backgroundImage = `url(${img(p, p.cover)})`; heroNow = p; $('nowName').textContent = I18N.p(p, 'name'); $('now').href = 'project.html#' + p.slug;
+    [...$('dots').children].forEach((b,k) => { b.classList.remove('on'); void b.offsetWidth; b.classList.toggle('on', k === i % HERO.length); });
+    i++; };
+  tick(); setInterval(tick, 9000);
+}
+V.onFrame(dt => {
+  if (!orbit) return;
+  ang += dt * 0.06;
+  const a = orbit.a0 + ang;
+  camera.position.set(orbit.t.x + Math.sin(a)*orbit.r, orbit.t.y + orbit.y, orbit.t.z + Math.cos(a)*orbit.r);
+  camera.lookAt(orbit.t);
+});
+$('dots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go([...$('dots').children].indexOf(b)); });
+const start = () => { if (lite) { posterOnly(); return; } go(0).catch(() => {}); };
+('requestIdleCallback' in window) ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 800);
+function renderAll(){
+  document.title = I18N.t('title');
+  renderContact(); renderSlides();
+  if (heroNow) $('nowName').textContent = I18N.p(heroNow, 'name');
+  [...$('dots').children].forEach((b,k) => b.setAttribute('aria-label', I18N.p(HERO[k], 'name')));
+}
+renderAll(); I18N.on(renderAll);
+const io = new IntersectionObserver(([e]) => V.pause(!e.isIntersecting));
+io.observe($('hero'));
+}
+</script>
+</body>
+</html>

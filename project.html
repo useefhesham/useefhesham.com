@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يوسف هشام</title>
+<meta name="claude:search" content="صفحة مشروع في بورتفوليو تصميم أجنحة معارض وفعاليات. الزائر يسكرول فتتحرك الكاميرا داخل موديل ثلاثي الأبعاد وتقف عند كل منطقة مع وصف قصير، أو يستكشف الموديل بحرية بالدوران أو بالمشي، ثم يتصفح الرندرات وينتقل للمشروع التالي.">
+<link rel="preload" href="assets/fonts/plex/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#05060a">
+<link rel="stylesheet" href="site.css">
+<script src="glyphs.js"></script>
+<script src="i18n.js"></script>
+<script src="loader.js"></script>
+</head>
+<body class="proj">
+
+<style>
+#stage{position:fixed;inset:0;z-index:0;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%;outline:none}
+header.top .hr{display:flex;align-items:center;gap:10px}
+.backbtn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;padding-block:6px;padding-inline:8px 18px;min-height:48px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);font-size:15px;font-weight:500;color:var(--ink);transition:background .25s,transform .25s,border-color .25s}
+.backbtn .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);transition:transform .3s}
+.backbtn .ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+[dir="ltr"] .backbtn .ic svg{transform:scaleX(-1)}
+.backbtn:hover{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border-color:rgba(227,211,179,.55);transform:translateY(-1px)}
+[dir="rtl"] .backbtn:hover .ic{transform:translateX(3px)}
+[dir="ltr"] .backbtn:hover .ic{transform:translateX(-3px)}
+.backbtn .yh{width:20px;height:22px;opacity:.85}
+header.top{transition:opacity .5s}
+@media(max-width:600px){.backbtn .lbl{display:none}.backbtn{padding-inline:8px 12px}#exploreTop{padding:8px 14px}}
+</style>
+<div id="stage"></div>
+<header class="top">
+  <a class="backbtn" href="index.html#work" data-i18n-aria="all"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span><span class="lbl" data-i18n="all"></span><span class="yh" aria-hidden="true"></span></a>
+  <div class="hr"><span data-langsw></span><button class="pill solid" id="exploreTop" data-i18n="explore"></button></div>
+</header>
+
+<style>
+#tour{position:relative;z-index:2}
+.step{min-height:100vh;display:flex;align-items:center;padding:0 clamp(16px,5vw,64px)}
+.card{width:min(420px,100%);background:linear-gradient(180deg,rgba(6,9,22,.78),rgba(6,9,22,.62));border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:26px 26px 24px;opacity:.25;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.step.on .card{opacity:1;transform:none}
+.card .k{color:var(--gold);font-size:14px;font-weight:600;margin-bottom:10px}
+.card h2{font-size:clamp(28px,4vw,40px)}
+.card p{color:#cdd2e4;margin:14px 0 0;font-size:16px}
+.hero{align-items:flex-end;padding-bottom:12vh}
+.hero .card{width:min(560px,100%);opacity:1;transform:none}
+.hero h1{font-size:clamp(36px,6vw,62px)}
+.hero h1 .en{display:block;font-size:.42em;font-weight:600;color:var(--gold);margin-top:12px;letter-spacing:.02em}
+.facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.facts div{font-size:13px;color:var(--mute)}
+.facts b{display:block;font-size:22px;color:var(--ink);font-weight:700}
+.hint{margin-top:20px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.hint i{width:18px;height:28px;border:1.5px solid var(--mute);border-radius:10px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:6px;margin-left:-1.5px;background:var(--ink);border-radius:2px;animation:dot 1.6s infinite}
+@keyframes dot{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+.prog{position:fixed;z-index:3;bottom:22px;inset-inline:clamp(16px,4vw,40px);display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mute);transition:opacity .4s;pointer-events:none}
+.prog .bar{flex:1}
+.prog.off{opacity:0}
+.static{position:fixed;inset:0;z-index:0;background:center/cover no-repeat}
+.static::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,6,13,.85),rgba(4,6,13,.1) 60%)}
+.fbnote{position:fixed;z-index:3;top:84px;inset-inline:0;margin:0 auto;width:fit-content;max-width:calc(100% - 32px);font-size:13px;color:var(--ink);background:rgba(6,9,22,.7);border:1px solid var(--line);border-radius:999px;padding:8px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media(max-width:700px){.step{align-items:flex-end;padding-bottom:10vh}.card{padding:20px}.card p{font-size:15px}.hero h1{font-size:34px}.hero p{font-size:14px}}
+</style>
+<main id="tour"></main>
+<div class="prog" id="prog"><span id="progName"></span><div class="bar"><i id="progI"></i></div></div>
+
+<style>
+/* explore overlay: orbit and walk */
+#explore{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+body.exp #explore{opacity:1;visibility:visible}
+body.exp #stage{z-index:6}
+body.exp{overflow:hidden}
+body.exp header.top{z-index:8}
+body.exp #exploreTop{display:none}
+#explore .ui,#explore .tip,#explore .joy{transition:opacity .5s,transform .5s}
+body.exp.idle #explore .ui,body.exp.idle #explore .tip{opacity:0;transform:translateY(10px)}
+body.exp.idle #explore .ui *{pointer-events:none!important}
+body.exp.idle header.top{opacity:0;pointer-events:none}
+body.exp.idle header.top *{pointer-events:none}
+#explore .ui{pointer-events:auto;position:absolute;inset-inline:0;bottom:0;padding:16px clamp(12px,3vw,32px) calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;background:linear-gradient(0deg,rgba(4,6,13,.88),rgba(4,6,13,0))}
+#explore .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#explore .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#explore .tip{position:absolute;top:84px;inset-inline:0;text-align:center;font-size:13px;color:rgba(243,241,236,.75);pointer-events:none;padding:0 16px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.seg button{border:0;background:none;border-radius:999px;min-height:38px;padding:0 16px;font-size:14px;color:rgba(243,241,236,.75);display:inline-flex;align-items:center;gap:8px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:600}
+.seg button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seg button[disabled]{opacity:.5;cursor:progress}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ib:hover{background:rgba(255,255,255,.16)}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#spots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding-bottom:2px}
+#spots::-webkit-scrollbar{display:none}
+.spots .pill{font-size:13px;padding:6px 14px;min-height:36px;flex:none}
+.spots .pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qwrap{position:relative}
+.qmenu{position:absolute;bottom:52px;inset-inline-end:0;min-width:150px;padding:6px;border-radius:16px;background:rgba(10,12,20,.92);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none}
+.qmenu.on{display:block}
+.qmenu small{display:block;padding:6px 10px 4px;color:var(--mute);font-size:12px}
+.qmenu button{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:none;border-radius:10px;padding:9px 10px;font-size:14px;text-align:start}
+.qmenu button:hover{background:rgba(255,255,255,.08)}
+.qmenu button[aria-checked="true"]::after{content:"✓";color:var(--gold)}
+#prepI{font:600 11px/1 Inter,sans-serif;opacity:.8}
+/* walk */
+.cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(0,0,0,.4);display:none}
+body.walk .cross{display:block}
+.joy{position:absolute;bottom:calc(150px + env(safe-area-inset-bottom));left:28px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;pointer-events:auto;touch-action:none}
+.joy i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(243,241,236,.85);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+body.walk.touch .joy{display:block}
+.lockmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px;border-radius:999px;background:rgba(6,9,22,.72);border:1px solid var(--line);font-size:14px;display:none;pointer-events:none}
+body.walk:not(.touch):not(.locked) .lockmsg{display:block}
+@media(max-width:700px){#explore .row{gap:6px}.seg button{padding:0 12px}.seg button span{display:none}.seg button[aria-pressed="true"] span{display:inline}}
+</style>
+<div id="explore">
+  <div class="tip" id="tip"></div>
+  <div class="cross"></div>
+  <div class="lockmsg" id="lockmsg"></div>
+  <div class="joy" id="joy"><i id="joyK"></i></div>
+  <div class="ui">
+    <div class="row"><div class="spots" id="spots"></div></div>
+    <div class="row">
+      <div class="seg" role="group" id="modes">
+        <button data-m="tour"><svg viewBox="0 0 24 24"><path d="M4 18c4-1 6-12 16-12"/><circle cx="20" cy="6" r="1.6"/></svg><span data-i18n="m_tour"></span></button>
+        <button data-m="orbit"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4"/><circle cx="12" cy="12" r="2"/></svg><span data-i18n="m_orbit"></span></button>
+        <button data-m="walk"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M12 15l-1-5 4-1 3 3M11 10l-3 2v3"/></svg><span data-i18n="m_walk"></span><b id="prepI"></b></button>
+      </div>
+      <div class="grp">
+        <button class="ib" id="resetBtn" data-i18n-aria="reset" title=""><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg></button>
+        <div class="qwrap"><button class="ib" id="qBtn" data-i18n-aria="quality" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+          <div class="qmenu" id="qMenu" role="menu"><small data-i18n="quality"></small><button data-q="auto" role="menuitemradio" data-i18n="q_auto"></button><button data-q="high" role="menuitemradio" data-i18n="q_high"></button><button data-q="medium" role="menuitemradio" data-i18n="q_medium"></button><button data-q="low" role="menuitemradio" data-i18n="q_low"></button></div></div>
+        <button class="ib" id="fsBtn" data-i18n-aria="fs"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+#gallery{position:relative;z-index:2;background:var(--bg);padding:clamp(56px,9vw,110px) 0 40px;border-top:1px solid var(--line)}
+.ghead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.ghead h2{font-size:clamp(32px,4.5vw,48px)}
+.ghead p{color:var(--mute);margin:10px 0 0;max-width:52ch}
+.nav{display:flex;gap:8px}
+.nav button{width:48px;height:48px;border-radius:50%;background:transparent;border:1px solid var(--line);font-size:20px}
+.nav button:hover{background:rgba(255,255,255,.08)}
+[dir="ltr"] .nav{flex-direction:row-reverse}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(16px,4vw,40px) 12px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(78vw,760px);margin:0;scroll-snap-align:center;cursor:zoom-in}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:#0b0f20}
+.strip figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+#lb{position:fixed;inset:0;z-index:9;background:rgba(2,3,8,.94);display:none;place-items:center;padding:20px}
+#lb.on{display:grid}
+#lb img{max-width:100%;max-height:88vh;border-radius:8px}
+#lb button{position:absolute;top:16px;inset-inline-end:16px}
+.cred{font-size:10px;line-height:1.5;color:rgba(255,255,255,.32);margin:22px auto 0}
+.next{position:relative;z-index:2;display:block;color:inherit;text-decoration:none;background:var(--bg);padding:clamp(40px,7vw,80px) 0;border-top:1px solid var(--line)}
+.next .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center}
+.next small{color:var(--gold);font-size:14px}
+.next h3{font-size:clamp(30px,5vw,56px);margin-top:8px}
+.next p{color:var(--mute);margin:10px 0 0}
+.next img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;transition:transform .6s}
+.next:hover img{transform:scale(1.03)}
+@media(max-width:700px){.next .wrap{grid-template-columns:1fr}}
+</style>
+<section id="gallery">
+  <div class="wrap ghead">
+    <div><h2 class="gt" data-i18n="gal_title"></h2><p data-i18n="gal_p"></p></div>
+    <div class="nav"><button id="gPrev" data-i18n-aria="prev">→</button><button id="gNext" data-i18n-aria="next">←</button></div>
+  </div>
+  <div class="strip" id="strip"></div>
+</section>
+<div id="lb"><button class="pill" id="lbX" data-i18n="close"></button><img id="lbImg" alt=""></div>
+<a class="next" id="next" href="#"><div class="wrap"><div><small data-i18n="next_proj"></small><h3 id="nextName"></h3><p id="nextType"></p></div><img id="nextImg" alt=""></div></a>
+<footer class="foot"><div class="wrap"><img src="assets/name.png" data-i18n-alt="me" alt="" class="sig"><a class="pill solid" href="index.html#contact" data-i18n="contact_me"></a></div><p class="wrap cred en" id="cred" hidden></p></footer>
+
+<script src="projects.js"></script>
+<script src="projects-en.js"></script>
+<script src="widgets.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}
+</script>
+<script type="module">
+import { createViewer, ease, easeInOut, webglOK } from './viewer.js';
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T = (k, v) => I18N.t(k, v);
+const P = window.PROJECTS;
+const slug = location.hash.slice(1);
+const idx = Math.max(0, P.findIndex(p => p.slug === slug));
+const p = P[idx];
+const img = (q, n) => `p/${q.slug}/r/m/${String(n).padStart(2,'0')}.webp`;   // light copy for the page
+const full = (q, n) => `p/${q.slug}/r/${String(n).padStart(2,'0')}.webp`;    // full size for the lightbox
+const touch = matchMedia('(pointer:coarse)').matches;
+if (touch) document.body.classList.add('touch');
+const stops = p.stops;
+let has3D = !!p.model && stops.length > 1;
+const canGL = webglOK();
+
+// ---------- text (re-rendered when the language changes) ----------
+function renderText(){
+  const name = I18N.p(p, 'name'), type = I18N.p(p, 'type');
+  document.title = name + ' — ' + T('me');
+  const sub = I18N.lang === 'en' ? p.name : p.en;
+  const show3D = has3D && canGL;
+  $('tour').innerHTML = `<section class="step hero on"><div class="card">
+    <div class="k">${esc(type)}</div>
+    <h1><span class="gt" data-t="${esc(name)}"></span><span class="en">${esc(sub)}</span></h1>
+    <p>${esc(I18N.p(p, 'intro'))}</p>
+    <div class="facts">${p.size ? `<div><b class="en">${esc(p.size)}</b>${T('area')}</div>` : ''}${show3D ? `<div><b class="en">${stops.length-1}</b>${T('stops')}</div><div><b class="en">3D</b>${T('model3d')}</div>` : `<div><b class="en">${p.renders}</b>${T('renders_n')}</div>`}</div>
+    ${show3D ? `<div class="hint"><i></i>${T('scroll_in')}</div>` : ''}
+  </div></section>` + (show3D ? stops.slice(1).map((s,i) => { const [, k, h, tx] = I18N.stop(p, i+1); return `<section class="step"><div class="card"><div class="k">${esc(k)}</div><h2 class="gt" data-t="${esc(h)}"></h2><p>${esc(tx)}</p>${i===stops.length-2?`<button class="pill solid" data-explore style="margin-top:20px">${T('explore')}</button>`:''}</div></section>`; }).join('') : '');
+  I18N.glyphAll($('tour'));
+  const caps = I18N.p(p, 'captions') || [];
+  $('strip').innerHTML = Array.from({length:p.renders}, (_,i) => { const c = caps[i] || ''; return `<figure data-src="${full(p, i+1)}"><img src="${img(p, i+1)}" alt="${esc(c || name + ' — ' + T('shot') + ' ' + (i+1))}" loading="lazy">${c ? `<figcaption>${esc(c)}</figcaption>` : ''}</figure>`; }).join('');
+  const n = P[(idx+1) % P.length];
+  $('next').href = 'project.html#' + n.slug;
+  I18N.glyph($('nextName'), I18N.p(n, 'name')); $('nextType').textContent = I18N.p(n, 'type');
+  $('nextImg').src = img(n, n.cover); $('nextImg').alt = I18N.p(n, 'name');
+  if (p.credits) { $('cred').textContent = '3D credits: ' + p.credits; $('cred').hidden = false; }
+  renderSpots && renderSpots(); setTip && setTip(); readScroll && readScroll();
+}
+let renderSpots = null, setTip = null, readScroll = null;
+renderText();
+I18N.on(renderText);
+
+// gallery + lightbox
+const strip = $('strip');
+const stepG = d => { const f = strip.querySelector('figure'); strip.scrollBy({left: d*(f.clientWidth+16)*(I18N.lang==='ar'?1:-1), behavior:'smooth'}); };
+$('gPrev').addEventListener('click', () => stepG(1));
+$('gNext').addEventListener('click', () => stepG(-1));
+strip.tabIndex = 0;
+strip.addEventListener('click', e => { const f = e.target.closest('figure'); if (!f) return; $('lbImg').src = f.dataset.src; $('lb').classList.add('on'); });
+const closeLb = () => $('lb').classList.remove('on');
+$('lbX').addEventListener('click', closeLb);
+$('lb').addEventListener('click', e => { if (e.target.id==='lb') closeLb(); });
+addEventListener('hashchange', () => location.reload());
+
+function staticHero(note){
+  YHL.hide(); $('exploreTop').hidden = true; $('prog').classList.add('off');
+  const s = document.createElement('div'); s.className = 'static'; s.style.backgroundImage = `url(${img(p, p.cover)})`;
+  $('stage').replaceWith(s);
+  if (note) { const n = document.createElement('div'); n.className = 'fbnote'; n.dataset.i18n = note; n.textContent = T(note); document.body.appendChild(n); }
+}
+
+if (!has3D) staticHero();
+else if (!canGL) { has3D = false; renderText(); staticHero('no_webgl'); }
+else {
+  let Q = 'auto'; try { Q = localStorage.getItem('q') || 'auto'; } catch(e) {}
+  const V = createViewer($('stage'), { quality: Q });
+  if (/[?&]debug/.test(location.search)) window.__V = V;
+  const { THREE, camera, controls, renderer } = V;
+  const S = stops.map(([a,b]) => ({p: new THREE.Vector3(...a), t: new THREE.Vector3(...b)}));
+  camera.position.copy(S[0].p);
+  const look = S[0].t.clone();
+  let loaded = false;
+  YHL.show(T('loading_x', { x: I18N.p(p, 'name') }));
+  V.load(p, e => { if (e.total) YHL.progress(e.loaded / e.total); })
+    .then(m => {
+      YHL.text(T('preparing')); YHL.progress(null); V.show(p, m); loaded = true;
+      requestAnimationFrame(() => requestAnimationFrame(() => YHL.hide()));
+      // collision data in the background on desktop; on phones only when it's needed (saves memory)
+      if (!touch) setTimeout(prep, 1200);
+    })
+    .catch(() => { has3D = false; renderText(); staticHero('load_fail'); });
+
+  // ---------- collision prep + cinematic paths ----------
+  let prepP = null;
+  function prep(){
+    if (prepP) return prepP;
+    const wb = document.querySelector('[data-m="walk"]'); wb.disabled = true;
+    prepP = V.prepareCollision(f => { $('prepI').textContent = f < 1 ? Math.round(f*100) + '%' : ''; })
+      .then(() => { wb.disabled = false; $('prepI').textContent = ''; buildPaths(); });
+    return prepP;
+  }
+  // a path from a to b that bends up and over anything in the way
+  function pathBetween(a, b){
+    const mid = a.clone().lerp(b, .5), L = a.distanceTo(b);
+    const lift = Math.min(1.2, L*0.06);
+    const m0 = mid.clone(); m0.y += lift;
+    if (V.clear(a, m0) && V.clear(m0, b)) return new THREE.CatmullRomCurve3([a, m0, b], false, 'centripetal');
+    for (const h of [2, 3.5, 5, 7.5, 11, 16, 24, 34]) {
+      const m = mid.clone(); m.y += h;
+      if (V.clear(a, m) && V.clear(m, b)) return new THREE.CatmullRomCurve3([a, m, b], false, 'centripetal');
+    }
+    // go around: try side detours
+    const side = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3(0,1,0)).normalize();
+    for (const s of [3, -3, 6, -6, 10, -10]) {
+      const m = mid.clone().addScaledVector(side, s); m.y += 1;
+      if (V.clear(a, m) && V.clear(m, b)) return new THREE.CatmullRomCurve3([a, m, b], false, 'centripetal');
+    }
+    return null;
+  }
+  let paths = null;
+  function buildPaths(){ paths = S.slice(0, -1).map((s, i) => pathBetween(s.p, S[i+1].p)); }
+
+  // ---------- scroll tour ----------
+  const tour = $('tour');
+  let prog = 0;
+  readScroll = function(){
+    const steps = [...document.querySelectorAll('.step')];
+    const r = tour.getBoundingClientRect();
+    const f = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+    prog = f * (S.length - 1);
+    const i = Math.round(prog);
+    steps.forEach((s,k) => s.classList.toggle('on', k===i));
+    $('progName').textContent = I18N.stop(p, i)[0];
+    $('progI').style.width = (f*100) + '%';
+    $('prog').classList.toggle('off', r.bottom < innerHeight*0.6 || document.body.classList.contains('exp'));
+    V.pause(r.bottom <= 0 && mode === 'tour');
+  };
+  addEventListener('scroll', readScroll, {passive:true});
+  let mode = 'tour', fly = null, idle = 0;
+  const wantP = new THREE.Vector3(), wantT = new THREE.Vector3(), up = new THREE.Vector3(0,1,0);
+
+  // ---------- orbit ----------
+  const box = () => V.bounds;
+  const tmp = new THREE.Vector3(), dir = new THREE.Vector3();
+  function orbitConstrain(){
+    const b = box(); if (!b) return;
+    const pad = Math.max(8, b.getSize(tmp).length() * 0.35);
+    controls.target.clamp(b.min, b.max);
+    camera.position.x = THREE.MathUtils.clamp(camera.position.x, b.min.x - pad, b.max.x + pad);
+    camera.position.z = THREE.MathUtils.clamp(camera.position.z, b.min.z - pad, b.max.z + pad);
+    camera.position.y = THREE.MathUtils.clamp(camera.position.y, b.min.y + 0.3, b.max.y + pad);
+    // keep the camera in front of walls between it and the target
+    if (V.ready) {
+      dir.subVectors(camera.position, controls.target); const L = dir.length(); dir.divideScalar(L || 1);
+      const h = V.hit(controls.target, dir, L, false);
+      if (h && h.d > 0.3) camera.position.copy(controls.target).addScaledVector(dir, Math.max(0.35, h.d - 0.25));
+    }
+  }
+
+  // ---------- walk ----------
+  const EYE = 1.65, R = 0.32, STEP = 0.45;
+  const W = { yaw: 0, pitch: 0, ty: 0, tp: 0, feet: 0, vel: new THREE.Vector3(), keys: {}, jx: 0, jy: 0 };
+  const DOWN = new THREE.Vector3(0,-1,0);
+  function floorAt(x, z, fromY, far = 8){ const h = V.hit(tmp.set(x, fromY, z), DOWN, far); return h ? h.point.y : null; }
+  function startWalk(){
+    // stand at the current spot if it's near the ground, otherwise at the entrance stop
+    let x = camera.position.x, z = camera.position.z, y0 = camera.position.y;
+    let f = floorAt(x, z, y0, 3.2);
+    if (f == null || y0 - f > 3) { const s = S[1] || S[0]; x = s.p.x; z = s.p.z; f = floorAt(x, z, s.p.y + 0.2, 10) ?? (s.p.y - EYE); }
+    W.feet = f; camera.position.set(x, f + EYE, z);
+    const t = (mode === 'orbit' ? controls.target : look);
+    W.ty = W.yaw = Math.atan2(-(t.x - x), -(t.z - z)); W.tp = W.pitch = 0; W.vel.set(0,0,0);
+  }
+  const mv = new THREE.Vector3(), fwd = new THREE.Vector3(), rgt = new THREE.Vector3(), seg = new THREE.Vector3(), o = new THREE.Vector3();
+  function walkStep(dt){
+    const run = W.keys.ShiftLeft || W.keys.ShiftRight;
+    let ix = (W.keys.KeyD || W.keys.ArrowRight ? 1 : 0) - (W.keys.KeyA || W.keys.ArrowLeft ? 1 : 0) + W.jx;
+    let iz = (W.keys.KeyW || W.keys.ArrowUp ? 1 : 0) - (W.keys.KeyS || W.keys.ArrowDown ? 1 : 0) + W.jy;
+    const il = Math.hypot(ix, iz); if (il > 1) { ix /= il; iz /= il; }
+    const speed = run ? 3.4 : 1.7;
+    fwd.set(-Math.sin(W.yaw), 0, -Math.cos(W.yaw)); rgt.set(Math.cos(W.yaw), 0, -Math.sin(W.yaw));
+    mv.copy(fwd).multiplyScalar(iz * speed).addScaledVector(rgt, ix * speed);
+    W.vel.lerp(mv, 1 - Math.exp(-dt * (il > 0.01 ? 9 : 12)));               // smooth start/stop
+    seg.copy(W.vel).multiplyScalar(dt);
+    // collide and slide along walls (three heights: knee, waist, eye)
+    for (let it = 0; it < 3 && seg.lengthSq() > 1e-8; it++) {
+      const L = seg.length(); dir.copy(seg).divideScalar(L);
+      let blocked = null;
+      for (const hy of [STEP + 0.05, 1.1, EYE - 0.05]) {
+        o.set(camera.position.x, W.feet + hy, camera.position.z);
+        const h = V.hit(o, dir, L + R);
+        if (h && (!blocked || h.d < blocked.d)) blocked = h;
+      }
+      if (!blocked) break;
+      const n = blocked.normal ? blocked.normal.clone() : dir.clone().negate(); n.y = 0;
+      if (n.lengthSq() < 1e-6) break; n.normalize(); if (n.dot(dir) > 0) n.negate();
+      const allowed = Math.max(0, blocked.d - R);
+      if (allowed >= L) break;
+      // move up to the wall, then slide the rest along it
+      const rest = seg.clone().multiplyScalar(1 - allowed / L);
+      seg.copy(dir).multiplyScalar(allowed);
+      rest.addScaledVector(n, -rest.dot(n));
+      camera.position.add(seg); seg.copy(rest);
+      W.vel.addScaledVector(n, -W.vel.dot(n));
+    }
+    const nx = camera.position.x + seg.x, nz = camera.position.z + seg.z;
+    const f = floorAt(nx, nz, W.feet + STEP + 0.05, 30);
+    if (f != null && f - W.feet <= STEP) { camera.position.x = nx; camera.position.z = nz; W.feet += (f - W.feet) * Math.min(1, dt * (f < W.feet ? 8 : 14)); }
+    else W.vel.multiplyScalar(0.3);
+    const b = box(); if (b) { camera.position.x = THREE.MathUtils.clamp(camera.position.x, b.min.x - 2, b.max.x + 2); camera.position.z = THREE.MathUtils.clamp(camera.position.z, b.min.z - 2, b.max.z + 2); }
+    camera.position.y += (W.feet + EYE - camera.position.y) * Math.min(1, dt * 14);
+    // smooth look
+    const k = 1 - Math.exp(-dt * 16);
+    W.yaw += (W.ty - W.yaw) * k; W.pitch += (W.tp - W.pitch) * k;
+    camera.rotation.set(W.pitch, W.yaw, 0, 'YXZ');
+  }
+  const canvas = renderer.domElement;
+  const look2 = (dx, dy, s) => { W.ty -= dx * s; W.tp = THREE.MathUtils.clamp(W.tp - dy * s, -1.35, 1.35); };
+  canvas.addEventListener('click', () => { if (mode === 'walk' && !touch && canvas.requestPointerLock && document.pointerLockElement !== canvas) { try { const r = canvas.requestPointerLock(); r && r.catch && r.catch(() => {}); } catch(e) {} } });
+  document.addEventListener('pointerlockchange', () => document.body.classList.toggle('locked', document.pointerLockElement === canvas));
+  document.addEventListener('mousemove', e => { if (mode === 'walk' && document.pointerLockElement === canvas) look2(e.movementX, e.movementY, 0.0022); });
+  // drag to look (touch, or mouse when the pointer isn't locked)
+  let drag = null;
+  canvas.addEventListener('pointerdown', e => { if (mode !== 'walk' || document.pointerLockElement === canvas) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
+  addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; look2(e.clientX - drag.x, e.clientY - drag.y, touch ? 0.0045 : 0.003); drag.x = e.clientX; drag.y = e.clientY; });
+  addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) drag = null; });
+  addEventListener('pointercancel', () => drag = null);
+  addEventListener('keydown', e => { if (mode === 'walk' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { W.keys[e.code] = true; if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); } });
+  addEventListener('keyup', e => { W.keys[e.code] = false; });
+  addEventListener('blur', () => { W.keys = {}; });
+  // joystick
+  const joy = $('joy'), knob = $('joyK');
+  let jid = null;
+  const joyMove = e => { const r = joy.getBoundingClientRect(); let x = (e.clientX - r.left - r.width/2) / (r.width/2), y = (e.clientY - r.top - r.height/2) / (r.height/2); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } W.jx = x; W.jy = -y; knob.style.transform = `translate(${x*36}px,${y*36}px)`; };
+  joy.addEventListener('pointerdown', e => { jid = e.pointerId; joy.setPointerCapture(e.pointerId); joyMove(e); e.stopPropagation(); });
+  joy.addEventListener('pointermove', e => { if (e.pointerId === jid) joyMove(e); });
+  const joyEnd = e => { if (e.pointerId !== jid) return; jid = null; W.jx = W.jy = 0; knob.style.transform = ''; };
+  joy.addEventListener('pointerup', joyEnd); joy.addEventListener('pointercancel', joyEnd);
+
+  // ---------- frame ----------
+  V.onFrame(dt => {
+    if (!loaded) return;
+    if (mode === 'tour') {
+      const i = Math.min(S.length-2, Math.floor(prog)), t = ease(Math.min(1, prog - i));
+      const path = paths && paths[i];
+      if (path) path.getPoint(t, wantP);
+      else { wantP.lerpVectors(S[i].p, S[i+1].p, t); wantP.y += Math.sin(t*Math.PI) * (i>0 && i<S.length-2 ? 1.2 : 0); }
+      wantT.lerpVectors(S[i].t, S[i+1].t, easeInOut(t));
+      if (prog < 0.05) { idle += dt; wantP.sub(wantT).applyAxisAngle(up, Math.sin(idle*0.15)*0.35).add(wantT); } else idle = 0;
+      const k = 1 - Math.exp(-dt*4);
+      camera.position.lerp(wantP, k); look.lerp(wantT, k); camera.lookAt(look);
+    } else if (mode === 'orbit') {
+      if (fly) {
+        fly.k = Math.min(1, (performance.now()-fly.s)/fly.dur); const t = ease(fly.k);
+        if (fly.path) fly.path.getPoint(t, camera.position); else camera.position.lerpVectors(fly.p0, fly.p1, t);
+        controls.target.lerpVectors(fly.t0, fly.t1, easeInOut(fly.k));
+        camera.lookAt(controls.target);
+        if (fly.k >= 1) { fly = null; controls.update(); }
+      } else { controls.update(); orbitConstrain(); }
+      look.copy(controls.target);
+    } else if (mode === 'walk') {
+      walkStep(dt);
+      fwd.set(0,0,-1).applyQuaternion(camera.quaternion); look.copy(camera.position).addScaledVector(fwd, 4);
+    }
+  });
+  readScroll();
+  if (window.__V) window.__W = { W, walkStep, setMode: m => setMode(m), get mode() { return mode; }, flyTo: i => flyTo(i) };
+
+  // ---------- modes ----------
+  setTip = function(){
+    const t = mode === 'orbit' ? (touch ? 'tip_orbit_touch' : 'tip_orbit') : mode === 'walk' ? (touch ? 'tip_walk_touch' : 'tip_walk') : '';
+    $('tip').textContent = t ? T(t) : '';
+    $('lockmsg').textContent = T('tip_walk').split(' · ')[0];
+    document.querySelectorAll('#modes [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
+    document.querySelectorAll('#qMenu [data-q]').forEach(b => b.setAttribute('aria-checked', b.dataset.q === V.quality));
+    $('fsBtn').setAttribute('aria-label', T(document.fullscreenElement ? 'fs_exit' : 'fs'));
+  };
+  async function setMode(m){
+    if (m === mode) return;
+    if (document.pointerLockElement) document.exitPointerLock();
+    fly = null; W.keys = {}; W.jx = W.jy = 0;
+    if (m === 'tour') {
+      mode = 'tour'; controls.enabled = false;
+      document.body.classList.remove('exp', 'walk', 'idle');
+      readScroll(); setTip(); return;
+    }
+    if (m === 'walk') { await prep(); }
+    else if (touch && !prepP) prep();             // orbit collision on phones builds in the background
+    const from = mode; mode = m;
+    document.body.classList.add('exp'); document.body.classList.toggle('walk', m === 'walk');
+    V.pause(false);
+    if (m === 'orbit') {
+      if (from === 'walk') { fwd.set(0,0,-1).applyQuaternion(camera.quaternion); controls.target.copy(camera.position).addScaledVector(fwd, 3); }
+      else controls.target.copy(look);
+      controls.enabled = true; controls.update();
+    } else { controls.enabled = false; startWalk(); }
+    readScroll(); setTip(); wake();
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-explore]')) setMode('orbit'); });
+  $('exploreTop').addEventListener('click', () => setMode('orbit'));
+  $('modes').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && !b.disabled) setMode(b.dataset.m); });
+
+  renderSpots = function(){
+    $('spots').innerHTML = S.map((s,i)=>`<button class="pill" data-s="${i}">${esc(I18N.stop(p, i)[0])}</button>`).join('');
+  };
+  renderSpots();
+  function setSpot(i){ [...$('spots').children].forEach((b,j)=>b.classList.toggle('on', j===i)); }
+  function flyTo(i){
+    const s = S[i];
+    if (mode === 'walk') {
+      const f = floorAt(s.p.x, s.p.z, s.p.y + 0.2, 12);
+      if (f != null && s.p.y - f < 3) { W.feet = f; camera.position.set(s.p.x, f + EYE, s.p.z); W.ty = W.yaw = Math.atan2(-(s.t.x - s.p.x), -(s.t.z - s.p.z)); W.tp = W.pitch = 0; return; }
+      setMode('orbit').then(() => flyTo(i)); return;
+    }
+    const path = V.ready ? pathBetween(camera.position.clone(), s.p.clone()) : null;
+    const dur = THREE.MathUtils.clamp(camera.position.distanceTo(s.p) * 90, 1200, 3200);
+    fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: s.p.clone(), t1: s.t.clone(), path, s: performance.now(), dur };
+  }
+  $('spots').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; const i = +b.dataset.s; setSpot(i); flyTo(i); });
+  controls.addEventListener('start', () => { fly = null; setSpot(-1); });
+  $('resetBtn').addEventListener('click', () => { setSpot(0); if (mode === 'walk') startWalk(); else flyTo(0); });
+
+  // quality
+  $('qBtn').addEventListener('click', e => { e.stopPropagation(); $('qMenu').classList.toggle('on'); });
+  $('qMenu').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; V.setQuality(b.dataset.q); try { localStorage.setItem('q', b.dataset.q); } catch(err) {} $('qMenu').classList.remove('on'); setTip(); });
+  document.addEventListener('click', e => { if (!e.target.closest('.qwrap')) $('qMenu').classList.remove('on'); });
+
+  // fullscreen
+  const fsEl = document.documentElement;
+  if (!(fsEl.requestFullscreen || fsEl.webkitRequestFullscreen)) $('fsBtn').hidden = true;
+  $('fsBtn').addEventListener('click', () => {
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl);
+  });
+  document.addEventListener('fullscreenchange', () => { setTip(); setTimeout(V.resize, 100); });
+
+  // hide controls after a few seconds without input
+  let idleT = null;
+  function wake(){ document.body.classList.remove('idle'); clearTimeout(idleT); if (mode !== 'tour') idleT = setTimeout(() => { if (!$('qMenu').classList.contains('on')) document.body.classList.add('idle'); }, 3200); }
+  ['pointermove','pointerdown','keydown','wheel','touchstart'].forEach(ev => addEventListener(ev, e => { if (ev === 'pointermove' && document.pointerLockElement) return; wake(); }, { passive: true }));
+
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if ($('lb').classList.contains('on')) closeLb(); else if (mode !== 'tour' && !document.pointerLockElement) setMode('tour'); }
+    if (mode !== 'tour' && (e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey) $('resetBtn').click();
+  });
+  setTip();
+}
+addEventListener('keydown', e => { if (e.key==='Escape' && $('lb').classList.contains('on')) closeLb(); });
+}
+</script>
+</body>
+</html>
